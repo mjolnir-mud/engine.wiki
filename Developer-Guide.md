@@ -2,3 +2,4 @@
   * [[World]]
   * [[Telnet Portal]]
   * [[Templates]]
+  * [[Command Parser]]
