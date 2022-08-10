@@ -69,7 +69,9 @@ func main() {
 
 ## A More Complicated Example
 
-To demonstrate the power of Mjolnir's plugin architecture, let's look at a more complicated example. In this case, lets create a plugin that  adds a CLI command that prints out all of the entity ids that are currently active within the world.
+To demonstrate the power of Mjolnir's plugin architecture, let's look at a more complicated example. In this case, lets
+create a plugin that  adds a CLI command that prints out all of the entity ids that are currently active within the 
+world.
 
 ### entity_list_plugin.go
 ```go
@@ -97,9 +99,11 @@ func Start() {
 }
 ```
 
-Now when we register this plugin with the game, you could simply call from the terminal `mygame list-entities` which then would print out the list.
+Now when we register this plugin with the game, you could simply call from the terminal `mygame list-entities` which 
+then would print out the list.
 
 ## Load Order
 
-Plugins can often depend on one another, in the earlier example the `entity_list_plugin` depends on the `world` plugin. It is important to ensure that plugins are register in order so that dependencies are correctly initialized. 
+Plugins can often depend on one another, in the earlier example the `entity_list_plugin` depends on the `world` plugin.
+It is important to ensure that plugins are register in order so that dependencies are correctly initialized. 
 
