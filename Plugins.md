@@ -1,23 +1,62 @@
-The Mjolnir MUD Engine gets its flexibility and extensibility from its robust plugin support. Even a game instance is itself a plugin. The requirements for a plugin are very simple, it needs to implement the [plugin interface](https://github.com/mjolnir-mud/engine/blob/master/pkg/plugin/plugin.go), and needs to be registered by the game on startup.
+The Mjolnir MUD Engine gets its flexibility and extensibility from its robust plugin support. Even a game instance is 
+itself a plugin. The requirements for a plugin are very simple, it needs to implement the 
+[plugin interface](https://github.com/mjolnir-mud/engine/blob/master/pkg/plugin/plugin.go), and needs to be registered
+before `engine.Start()` is called.
 
-## A Simple Plugin
+## The Plugin Interface 
+
+Plugins implement three callbacks, `Registred`, `Start`, and `Stop`. The `Registred` callback is called when the plugin 
+is called as soon as the plugin is registered with the engine. The `Start` callback is called when the engine starts, 
+and the `Stop` callback is called when the engine stops.
 
 ```go
+package plugin 
+
 type plugin struct {}
 
-func (p name) Name() string {
+func (p plugin) Name() string {
   return "simple-plugin"
 }
 
-func (p plugin) Start() {}
+func (p plugin) Registered() error {
+	return nil
+}
+
+func (p plugin) Start() error {
+	return nil
+}
+
+func (p plugin) Stop() error {
+    return nil
+}
 
 var Plugin = plugin{}
-
 ```
 
-Above is a plugin in its most simple form. The start function can call various functions from the `engine` or other plugins. This then needs to be registered within the game's `main` function before `engine.Start()` is called.
+Above is a plugin in its most simple form. Each callback is a function that returns an error. If an error is returned
+from the `Registered` or `Start` callback, the engine will fail to start and panic.
+
+### Callbacks
+
+#### Registered
+The `Registered` callback is called when the plugin is registered with the engine, this is the appropriate place to do
+any necessary initialization and configuration the plugin requires to operate correctly.
+
+#### Start
+The `Start` callback is called when the engine starts. Most of the plugins loops, connections, and goroutines are 
+started in this callback.
+
+#### Stop
+The `Stop` callback is called when the engine stops. This is the appropriate place to do any necessary cleanup such as
+closing connections or cleaning up resources.
+
+
 
 ## Registering With the Game
+
+Plugins are registered with the game within the games `main()` function. Plugins are ordered by their registration
+and can often be order dependent. It is important to ensure that interdependent plugins are registered in the correct
+order.
 
 ```go
 func main() {
