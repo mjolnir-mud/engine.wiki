@@ -5,52 +5,38 @@ before `engine.Start()` is called.
 
 ## The Plugin Interface 
 
-Plugins implement three callbacks, `Registred`, `Start`, and `Stop`. The `Registred` callback is called when the plugin 
-is called as soon as the plugin is registered with the engine. The `Start` callback is called when the engine starts, 
-and the `Stop` callback is called when the engine stops.
+Plugins implment only a single `Registered()` callback. This callback is called as soon as the plugin is registered with
+the engine. This is the time to perform any initialization that the plugin needs, including registering before and 
+after engine start callbacks, setting up connections, or anything else that the plugin needs to do. It is expected that
+if any of the startup callbacks fail, the plugin will panic. Failures on the stop callbacks should not be fatal.
+
+Below is a simple plugin implementation.
 
 ```go
-package plugin 
+package plugin
 
-type plugin struct {}
+import (
+	"fmt"
+
+	"github.com/mjolnir-mud/engine"
+)
+
+type plugin struct{}
 
 func (p plugin) Name() string {
-  return "simple-plugin"
+	return "simple-plugin"
 }
 
 func (p plugin) Registered() error {
-	return nil
-}
+	engine.RegisterBeforeStart(func() {
+		fmt.Sprintf("before start")
+	})
 
-func (p plugin) Start() error {
 	return nil
-}
-
-func (p plugin) Stop() error {
-    return nil
 }
 
 var Plugin = plugin{}
 ```
-
-Above is a plugin in its most simple form. Each callback is a function that returns an error. If an error is returned
-from the `Registered` or `Start` callback, the engine will fail to start and panic.
-
-### Callbacks
-
-#### Registered
-The `Registered` callback is called when the plugin is registered with the engine, this is the appropriate place to do
-any necessary initialization and configuration the plugin requires to operate correctly.
-
-#### Start
-The `Start` callback is called when the engine starts. Most of the plugins loops, connections, and goroutines are 
-started in this callback.
-
-#### Stop
-The `Stop` callback is called when the engine stops. This is the appropriate place to do any necessary cleanup such as
-closing connections or cleaning up resources.
-
-
 
 ## Registering With the Game
 
