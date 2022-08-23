@@ -30,6 +30,18 @@ func main() {
 }
 ```
 
+### AfterLogin Callback
+
+This is a function that is executed after a player successfully logs in. It is passed the session id as an argument. The
+callback can be set by calling the `RegisterAfterLoginCallbakc` function before you initialize the game engine, i.e.
+
+```go
+func main() {
+   accounts.RegisterAfterLoginCallback(func(sid int) {
+      // Do something here
+   })
+}
+```
 
 ### UsernameValidator
 
@@ -62,8 +74,7 @@ func main() {
 }
 ```
 
-The default validator requires passwords to be at least `8` characters long and to contain at least one uppercase
-letter, one lowercase letter, one number, and one special character.
+The default validator utilizes a password entropy check to ensure the password is complex enough.
 
 ## Accounts EntityType
 
@@ -89,3 +100,8 @@ the player to create an account rather than logging in.
 The NewAccount controller is registered under the name of `new_account`. It will prompt for a `username`, `email`,
 `password` and a `passwordConfirmation` and then create an account for the player if the information validates. The `id`
 of the account will be the downcased username of the player, enforcing username uniqueness. Passwords are encrypted using bcrypt before being saved.
+
+## Templates
+
+The plugin registers several templates. See the [templates directory]() for a full ist of templates available to the
+plugin.
