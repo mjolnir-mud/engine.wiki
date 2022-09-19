@@ -37,30 +37,54 @@ initialized. There are several callbacks that can be registered, and they are ca
   before the engine has started, but after it is initialized. Specifically, before start callbacks are called before the
   `Registered` callback is called for each plugin. If for some reason the engine needs some extra configuration to
   be executed before the plugins are registered, this is the callback to use.
+
+
 * **BeforeServiceStart** - Registered by calling the `engine.RegisterBeforeServiceStartCallback` function. This
   callback is called after the engine has started, for the specified service.
+
+
 * **BeforeStartForEnv** - This callback is called before the engine has started, but after it is initialized, and only
   if the engine is running in the specified environment. This callback is registered by calling the
   `engine.RegisterBeforeStartForEnvCallback` function. This callback is useful for plugins that need to perform some
   initialization before the engine starts, but only in certain environments.
+
+
 * **BeforeServiceStartForEnv** - This callback is called after the engine has started, for the specified service, and
   only if the engine is running in the specified environment. This callback is registered by calling the
   `engine.RegisterBeforeServiceStartForEnvCallback` function. This callback is useful for plugins that need to perform
   some initialization after the engine starts, but only in certain environments.
+
+
 * **AfterStart** - Registered by calling the `engine.RegisterAfterStartCallback` function. This callback is called
   after the engine has started, and after the `Registered` callback has been called for each plugin. This callback is
   useful for plugins that need to perform some initialization after the engine starts, but before the game world is
   started.
+
+
 * **AfterServiceStart** - Registered by calling the `engine.RegisterAfterServiceStartCallback` function. This callback
   is called after the engine has started, for the specified service, and after the `Registered` callback has been called
   for each plugin. This callback is useful for plugins that need to perform some initialization after the engine starts,
   but before the game world is started.
+
+
 * **AfterStartForEnv** - This callback is called after the engine has started, and only if the engine is running in the
   specified environment. This callback is registered by calling the `engine.RegisterAfterStartForEnvCallback` function.
   This callback is useful for plugins that need to perform some initialization after the engine starts, but only in
   certain environments.
+
+
 * **AfterServiceStartForEnv** - This callback is called after the engine has started, for the specified service, and
   only if the engine is running in the specified environment. This callback is registered by calling the
   `engine.RegisterAfterServiceStartForEnvCallback` function. This callback is useful for plugins that need to perform
   some initialization after the engine starts, but only in certain environments.
 
+### Events
+
+The Mjolnir Engine utilizes an event publishing system using [Redis PubSub](https://redis.io/topics/pubsub) to allow
+services to communicate with each other. Keep in mind the event system is not utilized for events that happen within
+the game, instead the [ecs plugin](https://github.com/mjolnir-mud/plugins/ecs) provides this functionality. For an in 
+depth overview of the event system, see the [[Event System]] page.
+
+## [[Plugin Development Guide]]
+## [[Event System]]
+## [[ECS (Entity Component System)]]
