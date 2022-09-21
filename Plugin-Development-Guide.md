@@ -102,6 +102,12 @@ func (p plugin) Registered() {
 var Plugin = plugin{}
 ```
 
+## Registering Your Plugin
+
+If you are using the [template](https://github.com/mjolnir-mud/template) to create your game, you can add your plugin
+by updating the `plugins.go` file within the `config` directory. Ensure that your plugin is registered after any of
+its dependencies. 
+
 ## Conclusion
 
 That's it! You now know how to create a plugin for the Mjolnir engine. The next step is to add some new features to
