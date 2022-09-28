@@ -1,11 +1,57 @@
-## Key Concepts
+## Getting Started
 
-### The Engine
+### Golang
+Mjolnir is written in Golang, and as such, you will need to have a working Golang environment. If you are new to Golang,
+you can find a good introduction [here](https://tour.golang.org/welcome/1).
 
-The core engine doesn't provide a lot of functionality on its own. It provides the basic framework for registering,
-configuring, and running plugins, a connection to a Redis server, and basic logging and CLI functionality.
+### Mjolnir Template
+The easiest way to get started with Mjolnir is to use the [template](https://github.com/mjolnir-mud/template). The 
+template provides a starting point for your game, and includes a number of plugins that you can use to add new features
+to your game.
 
-### Plugins
+#### Directory Structure
+
+The template is organized into a number of directories:
+
+* `command_sets` - Contains the [command sets]() for your game.
+* `commands` - Contains the [commands]() for your game.
+* `config` - Contains the configuration files for your game. For more information see the [configuration]() section.
+* `controllers` - Contains the [controllers] for your game.
+* `data_sources` - Contains the [data sources]() for your game.
+* `entities` - Contains the [entities types]() for your game.
+* `systems` - Contains the [systems]() for your game.
+
+#### Configuration
+
+The template configuration can be found within the `config` directory. By default Mjolnir uses MongoDB for its
+database, and Redis for its in-memory data store, both of which are available in the `docker-compose.yml` file. The
+configuration includes sane defaults for both of these services, but you can change them if you wish.
+
+The Mjolnir engine plugins are configured in the `config/plugins.go` file. The template includes the core Mjolnir
+engine plugins. Additional plugins can be added by calling the `engine.RegisterPlugin` function within
+`ConfigurePlugins` in that file. Keep in mind that plugins are loaded in the order they are registered, so if you
+have a plugin that depends on another plugin, you should register the dependency first.
+
+## Understanding the Mjolnir API
+
+Mjolnir is broken down into two main components, the `engine` and the `plugins`. The `engine` is responsible for
+loading and managing the plugins, and providing the API that the plugins use to interact with the game. The `plugins`
+are responsible for implementing the game logic, and providing the game features.
+
+### Core Plugins
+
+* `accounts` - Provides the ability to create and authenticate accounts.
+* `command_parser` - Provides the ability to parse [commands]() and manage [command_sets]().
+* `controllers` - Provides the ability to create [controllers]() which handles interactions from the player.
+* `data_sources` - Provides the ability to create [data sources]() which provide access to the game data.
+* `ecs` - is the [Entity Component System](https://en.wikipedia.org/wiki/Entity_component_system) that Mjolnir uses to 
+   manage the game entities.
+* `mongo_data_source` - Provides a [data source]() that uses MongoDB as the data store.
+* `sessions` - Provides the ability to create and manage [sessions]() which represent a connection to the game.
+* `telnet_portal` - Provides the ability to create a [portal]() that listens for connections over Telnet.
+* `templates` - Provides the games template engine.
+
+## Plugin Development
 
 Plugins are the primary way to extend the functionality of the engine. Plugins are registered with the engine, and
 then configured and started. The engine provides a number of plugins that provide basic functionality, such as
@@ -15,13 +61,13 @@ view the [plugins directory](https://github.com/mjolnir-mud/engine/tree/master/p
 each plugin, see the plugin's respective README.
 
 
-#### The Plugin Interface
+### The Plugin Interface
 
 Plugins have a [simple interface](https://github.com/mjolnir-mud/engine/blob/master/pkg/plugin/plugin.go) that is
 required to be implemented. The engine expects to plugins to be registered as an instance of an implementation of that
 interface.
 
-#### Creating Your First Plugin
+### Creating Your First Plugin
 
 To create your first plugin, you will need to create a new Go package. The package name should be the name of your
 plugin. For example, if you are creating a plugin called `myplugin`, the package name should be `myplugin`. Here is
@@ -52,7 +98,7 @@ registered with the engine. This is a good place to register new commands, callb
 notice that the plugin is exported as avariable named `Plugin`. This is the variable that the engine will use to
 register the plugin.
 
-#### Plugin Dependencies
+### Plugin Dependencies
 
 Sometimes a plugin may depend on another plugin. For example, a plugin that adds a new command may depend on the
 `command_parser` plugin. To ensure that the dependencies are available before the plugin is registered, the plugin
@@ -80,7 +126,7 @@ func (p plugin) Registered() {
 var Plugin = plugin{}
 ```
 
-#### Engine Hooks
+### Engine Hooks
 
 As discussed in the [[Developer-Guide]], the engine provides a number of hooks that can be used to add new features. The
 `Registered` function is a good place to register new hooks. Here is an example of a plugin that registers a new
@@ -112,18 +158,18 @@ func (p plugin) Registered() {
 var Plugin = plugin{}
 ```
 
-#### Registering Your Plugin
+### Registering Your Plugin
 
 If you are using the [template](https://github.com/mjolnir-mud/template) to create your game, you can add your plugin
 by updating the `plugins.go` file within the `config` directory. Ensure that your plugin is registered after any of
 its dependencies.
 
-### Environments
+## Environments
 
 The engine supports multiple environments. The default environment is `dev`, but other environments can be added by
 updating the configuration.
 
-### Services
+## Services
 
 The engine by default has two services that are started: `world` and `telnet_portal`. The `world` service is responsible 
 for running the game world, and the `telnet_portal` is responsible for accepting connections from telnet clients and
@@ -179,13 +225,9 @@ initialized. There are several callbacks that can be registered, and they are ca
   `engine.RegisterAfterServiceStartForEnvCallback` function. This callback is useful for plugins that need to perform
   some initialization after the engine starts, but only in certain environments.
 
-### Events
+## Events
 
 The Mjolnir Engine utilizes an event publishing system using [Redis PubSub](https://redis.io/topics/pubsub) to allow
 services to communicate with each other. Keep in mind the event system is not utilized for events that happen within
 the game, instead the [ecs plugin](https://github.com/mjolnir-mud/plugins/ecs) provides this functionality. For an in 
 depth overview of the event system, see the [[Event System]] page.
-
-## [[Event System]]
-## [[ECS (Entity Component System)]]
-## [[Data Sources]]
