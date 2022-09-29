@@ -2,5 +2,5 @@
   * [[Getting Started]]
   * [[Understanding the Mjolnir API]]
   * [[Controllers]]
-  * [[Templates & Themes]]
+  * [[Templates and Themes]]
   * [[Developing Plugins]]
