@@ -1,0 +1,1 @@
+The [`templates`]() plugin provides Mjolnir the ability to render themed templates.
