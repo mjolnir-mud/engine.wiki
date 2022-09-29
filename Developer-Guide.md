@@ -87,6 +87,18 @@ routing them to the `world` service.
 * `telnet_portal` - Provides the ability to create a [portal]() that listens for connections over Telnet.
 * `templates` - Provides the games template engine.
 
+## Controllers
+
+Provided by the [controllers plugin](), controllers are responsible for handling interactions from the player. A 
+controller implements the [`Controller`]() interface.
+
+Controllers can be used to build any number of different functionalities into a game. For example, one could build
+a message board controller, complete with in-game post editor. Another example would be a controller that allows
+players to enter an "afk" mode, where they can still receive messages, but their character is otherwise removed from
+the game world.
+
+The default [`GameController`]() provided in the template is a simple example of a controller that passes player input
+to the command parser. Other more complex controller examples can be found in the [`accounts plugin`]().
 
 
 ## Plugin Development
